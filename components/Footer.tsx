@@ -18,16 +18,19 @@ export default function Footer() {
     React.createElement("div", null,
     React.createElement("h4", { className: "font-semibold text-white mb-4" }, "Company"),
     React.createElement(Link, { href: "/about", className: "block text-sm text-white/60 hover:text-white mb-2" }, "Our Story"),
-    React.createElement(Link, { href: "/#standard", className: "block text-sm text-white/60 hover:text-white mb-2" }, "The Ritumbhara Standard")
+    React.createElement(Link, { href: "/#standard", className: "block text-sm text-white/60 hover:text-white mb-2" }, "The Ritumbhara Standard"),
+    React.createElement("a", { href: "https://ritumbhara-partner-onboarding-ksd6qnkze.vercel.app", className: "block text-sm text-white/60 hover:text-white mb-2" }, "Partner With Us")
     ),
     React.createElement("div", null,
     React.createElement("h4", { className: "font-semibold text-white mb-4" }, "Contact"),
-    React.createElement("p", { className: "text-sm text-white/60 mb-2" }, "reservations@ritumbhara.com")
+    React.createElement("a", { href: "tel:+919503002629", className: "block text-sm text-white/60 hover:text-white mb-2" }, "+91 95030 02629"),
+    React.createElement("a", { href: "https://wa.me/919503002629", className: "block text-sm text-white/60 hover:text-white mb-2" }, "WhatsApp Us"),
+    React.createElement("a", { href: "mailto:reservations@ritumbhara.com", className: "block text-sm text-white/60 hover:text-white mb-2" }, "reservations@ritumbhara.com")
     )
     ),
     React.createElement("div", { className: "max-w-7xl mx-auto px-6 lg:px-10 pt-8 border-t border-white/10 flex justify-between text-xs text-white/40" },
     React.createElement("p", null, "\u00A9 " + new Date().getFullYear() + " Ritumbhara. All rights reserved."),
-    React.createElement("p", null, "All reservations are securely processed via Hotel Spider.")
+    React.createElement("p", null, "Secure booking \u00B7 Direct rates \u00B7 No OTA fees")
     )
     );
 }

@@ -62,7 +62,7 @@ export default function PropertyPage({ params }: { params: { slug: string } }) {
               ].filter(Boolean),
   };
 
-  return React.createElement("main", { className: "max-w-7xl mx-auto px-6 lg:px-10 pt-32 pb-24" },
+  return React.createElement("main", { className: "max-w-7xl mx-auto px-6 lg:px-10 pt-32 pb-28 lg:pb-24" },
                                  React.createElement("script", { type: "application/ld+json", dangerouslySetInnerHTML: { __html: JSON.stringify(lodgingSchema) } }),
                                  React.createElement("script", { type: "application/ld+json", dangerouslySetInnerHTML: { __html: JSON.stringify(breadcrumbSchema) } }),
                                  React.createElement("div", { className: "relative h-[420px] w-full rounded-md overflow-hidden mb-10" },
@@ -72,18 +72,33 @@ export default function PropertyPage({ params }: { params: { slug: string } }) {
                                                            React.createElement("div", { className: "lg:col-span-2" },
                                                                                        React.createElement("h1", { className: "text-4xl font-semibold mb-6" }, property.name),
                                                                                        React.createElement("p", { className: "text-lg text-[#4A4A4A] mb-10" }, property.description),
-                                                                                       React.createElement("h2", { className: "text-2xl font-semibold mb-6" }, "Amenities"),
-                                                                                       React.createElement("div", { className: "grid grid-cols-2 sm:grid-cols-3 gap-4" },
-                                                                                                                     property.amenities.map(function (a) {
-                                                                                                                                   return React.createElement("div", { key: a, className: "text-sm" }, "\u2022 " + a);
-                                                                                                                       })
-                                                                                                                   )
+                                                                                       property.amenities.length > 0
+                                                                                         ? React.createElement(React.Fragment, null,
+                                                                                             React.createElement("h2", { className: "text-2xl font-semibold mb-6" }, "Amenities"),
+                                                                                             React.createElement("div", { className: "grid grid-cols-2 sm:grid-cols-3 gap-4" },
+                                                                                               property.amenities.map(function (a) {
+                                                                                                 return React.createElement("div", { key: a, className: "text-sm" }, "\u2022 " + a);
+                                                                                               })
+                                                                                             )
+                                                                                           )
+                                                                                         : React.createElement("div", { className: "border border-[#EDE7DD] rounded-md p-6 bg-[#F5F1EA]" },
+                                                                                             React.createElement("p", { className: "text-sm text-[#4A4A4A]" }, "Full amenity details for this property are being added. Call or WhatsApp us and we'll confirm everything \u2014 bedding, kitchen, AC and more \u2014 before you book.")
+                                                                                           )
                                                                                      ),
-                                                           React.createElement("aside", { className: "border border-[#EDE7DD] rounded-md p-7 h-fit" },
+                                                           React.createElement("aside", { className: "border border-[#EDE7DD] rounded-md p-7 h-fit lg:sticky lg:top-32" },
+                                                                                       React.createElement("div", { className: "flex items-center gap-2 mb-5 text-xs font-semibold text-[#97183C] bg-[#F5F1EA] rounded-md px-3 py-2 w-fit" },
+                                                                                         React.createElement("span", null, "\u2605 Airbnb Superhost")
+                                                                                       ),
                                                                                        React.createElement("p", { className: "mb-1" }, property.contact.phone),
                                                                                        React.createElement("p", { className: "mb-6" }, property.contact.email),
-                                                                                       React.createElement("a", { href: property.hotelSpiderBookingUrl, target: "_blank", rel: "noopener", className: "block text-center bg-[#97183C] text-white font-medium py-3.5 rounded-md" }, "Book Now \u2014 via Hotel Spider")
+                                                                                       React.createElement("a", { href: property.hotelSpiderBookingUrl, target: "_blank", rel: "noopener", className: "block text-center bg-[#97183C] text-white font-medium py-3.5 rounded-md mb-3" }, "Check Availability & Book"),
+                                                                                       React.createElement("a", { href: "https://wa.me/919503002629?text=" + encodeURIComponent("Hi, I'd like to check availability for " + property.name), target: "_blank", rel: "noopener", className: "flex items-center justify-center gap-2 border border-[#97183C] text-[#97183C] font-medium py-3 rounded-md mb-5" }, "WhatsApp Us"),
+                                                                                       React.createElement("p", { className: "text-xs text-center text-[#8A8A8A]" }, "Book direct with Ritumbhara \u2014 no OTA booking fees")
                                                                                      )
+                                                         ),
+                                 React.createElement("div", { className: "fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white border-t border-[#EDE7DD] p-3 flex gap-2 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]" },
+                                                           React.createElement("a", { href: "https://wa.me/919503002629?text=" + encodeURIComponent("Hi, I'd like to check availability for " + property.name), target: "_blank", rel: "noopener", className: "flex-1 text-center border border-[#97183C] text-[#97183C] font-medium py-3 rounded-md text-sm" }, "WhatsApp"),
+                                                           React.createElement("a", { href: property.hotelSpiderBookingUrl, target: "_blank", rel: "noopener", className: "flex-1 text-center bg-[#97183C] text-white font-medium py-3 rounded-md text-sm" }, "Check Availability")
                                                          )
                                );
 }
